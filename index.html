@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f2eb">
+  <meta name="description" content="扎西的个人主页，关注藏族历史、传统文化、古典文献与中藏文交流。" data-i18n-content="meta.description">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23f5f2eb'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='36' fill='%23754536'%3E扎%3C/text%3E%3C/svg%3E">
+  <title>扎西 · 文化与文献</title>
+  <meta name="claude:search" content="A personal portfolio page about Tibetan history, culture and classical texts, with Chinese, English and Tibetan language switching. It has about, interests, illustrations, works, volunteering and contact sections.">
+  <style>
+    @font-face {
+      font-family: "Site Noto Serif Tibetan";
+      src: url("./NotoSerifTibetan-Regular.ttf") format("truetype");
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      unicode-range: U+0F00-0FFF;
+    }
+
+    :root {
+      color-scheme: light;
+      --paper: #f5f2eb;
+      --paper-light: #fbf9f4;
+      --ink: #292b28;
+      --muted: #6d7069;
+      --line: #ded9ce;
+      --red: #985b49;
+      --red-dark: #754536;
+      --gold: #b3935f;
+      --sage: #667064;
+      --serif: "Site Noto Serif Tibetan", "Noto Serif CJK SC", "Songti SC", "STSong", serif;
+      --sans: "Site Noto Serif Tibetan", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+    html { scroll-behavior: smooth; scroll-padding-top: env(safe-area-inset-top, 0px); }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    a:focus-visible {
+      outline: 2px solid var(--red);
+      outline-offset: 4px;
+    }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 78px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 19px;
+      letter-spacing: .12em;
+      text-decoration: none;
+    }
+    .nav { display: flex; gap: 24px; }
+    .nav a {
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: .04em;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+    .nav a:hover { color: var(--red-dark); }
+    .header-tools { display: flex; align-items: center; gap: 24px; }
+    .language-switch { display: flex; gap: 4px; padding: 3px; border: 1px solid var(--line); }
+    .language-switch button {
+      padding: 5px 8px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font: inherit;
+      font-size: 11px;
+      line-height: 1.4;
+    }
+    .language-switch button[aria-pressed="true"] { background: var(--red-dark); color: #fffaf3; }
+    .language-switch button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      gap: 56px;
+      align-items: center;
+      min-height: 570px;
+      padding-block: 72px 86px;
+      overflow: hidden;
+    }
+    .hero-copy { position: relative; z-index: 1; }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 24px;
+      color: var(--red-dark);
+      font-size: 12px;
+      letter-spacing: .2em;
+    }
+    .eyebrow::before { width: 30px; height: 1px; background: var(--gold); content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 610px;
+      margin-bottom: 22px;
+      font-family: var(--serif);
+      font-size: clamp(42px, 5.2vw, 68px);
+      font-weight: 500;
+      letter-spacing: .08em;
+      line-height: 1.25;
+    }
+    .hero-lead {
+      max-width: 500px;
+      margin-bottom: 34px;
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: 18px;
+      line-height: 2;
+    }
+    .hero-links { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 21px;
+      border: 1px solid var(--red-dark);
+      background: var(--red-dark);
+      color: #fffaf3;
+      font-size: 13px;
+      letter-spacing: .07em;
+      text-decoration: none;
+      transition: background .2s ease, color .2s ease;
+    }
+    .button:hover { background: transparent; color: var(--red-dark); }
+    .button.secondary { background: transparent; color: var(--red-dark); }
+    .button.secondary:hover { background: var(--red-dark); color: #fffaf3; }
+
+    .hero-art {
+      position: relative;
+      display: grid;
+      min-height: 380px;
+      place-items: center;
+      isolation: isolate;
+    }
+    .hero-art::before {
+      position: absolute;
+      z-index: -1;
+      width: min(390px, 100%);
+      aspect-ratio: 1;
+      border: 1px solid #d5cbb8;
+      border-radius: 50%;
+      background:
+        radial-gradient(ellipse at 50% 49%, transparent 0 49%, #d7cdbb 49.2% 49.5%, transparent 49.7%),
+        radial-gradient(ellipse at 50% 49%, transparent 0 67%, #e0d8c9 67.2% 67.5%, transparent 67.7%);
+      content: "";
+    }
+    .art-card {
+      display: grid;
+      width: min(270px, 78%);
+      aspect-ratio: .78;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.55);
+      background:
+        linear-gradient(155deg, rgba(251,249,244,.82), rgba(235,228,214,.65)),
+        repeating-linear-gradient(45deg, transparent 0 14px, rgba(152,91,73,.045) 14px 15px);
+      box-shadow: 0 22px 65px rgba(67, 55, 39, .1);
+      transform: rotate(2deg);
+    }
+    .art-seal {
+      display: grid;
+      width: 116px;
+      height: 116px;
+      place-items: center;
+      border: 1px solid var(--red);
+      color: var(--red-dark);
+      font-family: var(--serif);
+      font-size: 44px;
+      letter-spacing: .1em;
+      writing-mode: vertical-rl;
+    }
+    .art-caption {
+      position: absolute;
+      right: 3%;
+      bottom: 8%;
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: 13px;
+      letter-spacing: .2em;
+      writing-mode: vertical-rl;
+    }
+    .ornament {
+      position: absolute;
+      top: 10%;
+      right: 2%;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--gold);
+      transform: rotate(45deg) scale(.6);
+    }
+
+    .section { padding-block: 82px; border-top: 1px solid var(--line); }
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      gap: 17px;
+      margin-bottom: 32px;
+    }
+    .section-heading h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 29px;
+      font-weight: 500;
+      letter-spacing: .08em;
+    }
+    .section-heading span { color: var(--gold); font-size: 11px; letter-spacing: .18em; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 80px; }
+    .about-aside {
+      color: var(--red-dark);
+      font-family: var(--serif);
+      font-size: 22px;
+      line-height: 1.9;
+    }
+    .about-aside p { max-width: 260px; }
+    .about-text { max-width: 650px; color: var(--muted); }
+    .about-text p { margin-bottom: 17px; }
+    .about-text strong { color: var(--ink); font-weight: 500; }
+    .focus-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+    .focus-card { min-height: 220px; padding: 28px 27px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .focus-number { color: var(--gold); font-family: var(--serif); font-size: 14px; letter-spacing: .12em; }
+    .focus-card h3 { margin: 20px 0 9px; font-family: var(--serif); font-size: 20px; font-weight: 500; }
+    .focus-card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .visual-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .visual-card { overflow: hidden; border: 1px solid var(--line); background: var(--paper-light); }
+    .visual-art { display: block; width: 100%; aspect-ratio: 1.28; background: #e8e1d4; }
+    .visual-caption { padding: 18px 20px 20px; }
+    .visual-caption h3 { margin: 0 0 4px; font-family: var(--serif); font-size: 17px; font-weight: 500; }
+    .visual-caption p { margin: 0; color: var(--muted); font-size: 12px; }
+    .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .work-card { min-height: 225px; padding: 27px; border: 1px solid var(--line); background: var(--paper-light); }
+    .work-status { color: var(--red-dark); font-size: 11px; letter-spacing: .08em; }
+    .work-card h3 { margin: 25px 0 10px; font-family: var(--serif); font-size: 20px; font-weight: 500; }
+    .work-card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .quote {
+      position: relative;
+      padding: 50px clamp(24px, 7vw, 95px);
+      background: #eae5da;
+      color: var(--red-dark);
+      font-family: var(--serif);
+      font-size: clamp(20px, 2.8vw, 28px);
+      line-height: 1.9;
+      text-align: center;
+    }
+    .quote::before, .quote::after { color: var(--gold); font-size: 34px; }
+    .quote::before { content: "「"; }
+    .quote::after { content: "」"; }
+    .quote-note { display: block; margin-top: 15px; color: var(--muted); font-family: var(--sans); font-size: 12px; letter-spacing: .12em; }
+    .service {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: start;
+    }
+    .service p { color: var(--muted); }
+    .service-list { margin: 0; padding: 0; list-style: none; }
+    .service-list li { padding: 13px 0; border-bottom: 1px solid var(--line); color: var(--ink); }
+    .service-list li::before { margin-right: 13px; color: var(--red); content: "—"; }
+    .contact {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      padding: 36px;
+      border: 1px solid var(--line);
+      background: var(--paper-light);
+    }
+    .contact h2 { margin-bottom: 6px; font-family: var(--serif); font-size: 24px; font-weight: 500; }
+    .contact p { margin: 0; color: var(--muted); font-size: 14px; }
+    .contact .button { flex-shrink: 0; }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding-block: 24px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    footer span:last-child { letter-spacing: .1em; }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 36px, 560px); }
+      .topbar { min-height: 66px; }
+      .header-tools { gap: 8px; }
+      .nav { gap: 12px; }
+      .nav a { font-size: 11px; }
+      .nav a:nth-child(2), .nav a:nth-child(3) { display: none; }
+      .language-switch { gap: 1px; }
+      .language-switch button { padding: 5px; font-size: 10px; }
+      .hero { grid-template-columns: 1fr; gap: 24px; min-height: auto; padding-block: 72px 60px; }
+      .hero-art { min-height: 290px; }
+      .hero-art::before { width: 285px; }
+      .art-card { width: 190px; }
+      .art-seal { width: 88px; height: 88px; font-size: 34px; }
+      .section { padding-block: 62px; }
+      .about-grid, .service { grid-template-columns: 1fr; gap: 20px; }
+      .about-aside p { max-width: 380px; margin-bottom: 0; }
+      .focus-grid { grid-template-columns: 1fr; }
+      .visual-grid { grid-template-columns: 1fr; }
+      .work-grid { grid-template-columns: 1fr; }
+      .focus-card { min-height: auto; padding: 22px; }
+      .contact { align-items: flex-start; flex-direction: column; padding: 26px; }
+    }
+    @media (max-width: 390px) {
+      .hero-links .button { padding-inline: 15px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+    #article { display: none; }
+    #article:target { display: block; }
+    .art-bo, html[lang="bo"] .art-zh { display: none; }
+    html[lang="bo"] .art-bo { display: block; line-height: 2.1; }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#top" aria-label="扎西个人主页首页" data-i18n="brand" data-i18n-aria="brand.aria">扎西</a>
+    <div class="header-tools">
+      <nav class="nav" aria-label="主导航" data-i18n-aria="nav.aria">
+        <a href="#about" data-i18n="nav.about">关于我</a>
+        <a href="#focus" data-i18n="nav.focus">关注方向</a>
+        <a href="#visuals" data-i18n="nav.visuals">藏式视觉</a>
+        <a href="#service" data-i18n="nav.service">合作与服务</a>
+        <a href="#works" data-i18n="nav.works">作品</a>
+        <a href="#contact" data-i18n="nav.contact">联系</a>
+      </nav>
+      <div class="language-switch" role="group" aria-label="选择语言" data-i18n-aria="language.label">
+        <button type="button" lang="zh-CN" data-language="zh-CN" aria-pressed="true">中文</button>
+        <button type="button" lang="en" data-language="en" aria-pressed="false">EN</button>
+        <button type="button" lang="bo" data-language="bo" aria-pressed="false">བོད</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="hero.eyebrow">PERSONAL PORTFOLIO · 个人主页</p>
+        <h1 id="hero-title" data-i18n="hero.title">在语言与记忆之间，持续学习与传承。</h1>
+        <p class="hero-lead" data-i18n="hero.lead">你好，我是扎西。关注藏族历史、传统文化与古典文献，也关心文化如何被理解、整理与分享。</p>
+        <div class="hero-links">
+          <a class="button" href="#about" data-i18n="hero.about">认识我</a>
+          <a class="button secondary" href="#focus" data-i18n="hero.focus">浏览关注方向</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="以传统纸本文理与印章为灵感的装饰图形" data-i18n-aria="art.aria" role="img">
+        <span class="ornament" aria-hidden="true"></span>
+        <div class="art-card"><div class="art-seal" data-i18n="brand">扎西</div></div>
+        <span class="art-caption" data-i18n="footer.tagline">学习 · 整理 · 分享</span>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap">
+        <div class="section-heading"><h2 data-i18n="about.title">关于我</h2><span data-i18n="about.label">ABOUT</span></div>
+        <div class="about-grid">
+          <div class="about-aside"><p data-i18n="about.aside">文化的延续，始于认真聆听，也始于彼此理解。</p></div>
+          <div class="about-text">
+            <p data-i18n="about.p1">我出生于西藏，在中国成长，毕业于上海交通大学，并于2024年赴海外留学。中文与藏文是我学习、交流和参与文化工作的语言基础。</p>
+            <p data-i18n="about.p2">我长期关注藏族历史、传统文化、古典文献及佛学研究，曾参与相关文化讨论、资料搜集与整理，并与佛学人士及翻译人员交流。</p>
+            <p data-i18n="about.p3">我尤其关心藏族青年一代的文化传承与教育发展，希望把所学用于文献整理、翻译、研究协助和跨文化交流。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="focus">
+      <div class="wrap">
+        <div class="section-heading"><h2 data-i18n="focus.title">关注方向</h2><span data-i18n="focus.label">AREAS OF INTEREST</span></div>
+        <div class="focus-grid">
+          <article class="focus-card">
+            <span class="focus-number">01 / <span data-i18n="focus.history.label">HISTORY</span></span>
+            <h3 data-i18n="focus.history.title">历史与文献</h3>
+            <p data-i18n="focus.history.text">关注西藏历史、吐蕃历史及相关古典文献，参与资料搜集、整理与研究辅助。</p>
+          </article>
+          <article class="focus-card">
+            <span class="focus-number">02 / <span data-i18n="focus.language.label">LANGUAGE</span></span>
+            <h3 data-i18n="focus.language.title">语言与交流</h3>
+            <p data-i18n="focus.language.text">以中文和藏文为基础，支持翻译、校对以及不同文化背景之间的沟通。</p>
+          </article>
+          <article class="focus-card">
+            <span class="focus-number">03 / <span data-i18n="focus.culture.label">CULTURE</span></span>
+            <h3 data-i18n="focus.culture.title">文化与教育</h3>
+            <p data-i18n="focus.culture.text">关心藏族传统文化、青年文化教育与文化传承，让知识有机会被更多人理解。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="visuals">
+      <div class="wrap">
+        <div class="section-heading"><h2 data-i18n="visuals.title">藏式视觉元素</h2><span data-i18n="visuals.label">VISUAL DETAILS</span></div>
+        <p class="about-text" data-i18n="visuals.intro">为主页加入传统纹样、经幡与高原意象。以下为原创装饰插画，并非实地摄影。</p>
+        <div class="visual-grid">
+          <figure class="visual-card">
+            <svg class="visual-art" viewBox="0 0 640 420" role="img" aria-labelledby="visual-pattern-title" xmlns="http://www.w3.org/2000/svg">
+              <title id="visual-pattern-title" data-i18n="visuals.pattern.alt">藏式织物灵感几何纹样</title>
+              <rect width="640" height="420" fill="#e8e1d4"/>
+              <rect x="34" y="34" width="572" height="352" fill="#8b4e3e"/>
+              <rect x="52" y="52" width="536" height="316" fill="none" stroke="#d7b777" stroke-width="5"/>
+              <rect x="68" y="68" width="504" height="284" fill="none" stroke="#ead9b5" stroke-width="2"/>
+              <g fill="none" stroke="#d7b777" stroke-width="5">
+                <path d="M92 100h456v220H92z"/>
+                <path d="M92 100l228 110 228-110M92 320l228-110 228 110"/>
+                <path d="M92 100l228 220M548 100L320 320"/>
+              </g>
+              <g fill="#e5d6b8" stroke="#5d6960" stroke-width="4">
+                <path d="M320 135l25 38 45 7-32 31 8 45-46-21-46 21 8-45-32-31 45-7z"/>
+                <circle cx="320" cy="210" r="22" fill="#985b49"/>
+                <path d="M125 125l15 24 28 5-20 19 5 28-28-13-28 13 5-28-20-19 28-5z"/>
+                <path d="M515 125l15 24 28 5-20 19 5 28-28-13-28 13 5-28-20-19 28-5z"/>
+                <path d="M125 263l15 24 28 5-20 19 5 28-28-13-28 13 5-28-20-19 28-5z"/>
+                <path d="M515 263l15 24 28 5-20 19 5 28-28-13-28 13 5-28-20-19 28-5z"/>
+              </g>
+              <g fill="#5d6960">
+                <circle cx="320" cy="78" r="5"/><circle cx="320" cy="342" r="5"/>
+                <circle cx="80" cy="210" r="5"/><circle cx="560" cy="210" r="5"/>
+              </g>
+            </svg>
+            <figcaption class="visual-caption">
+              <h3 data-i18n="visuals.pattern.title">织物纹样</h3>
+              <p data-i18n="visuals.pattern.text">以传统织物配色与几何纹饰为灵感绘制。</p>
+            </figcaption>
+          </figure>
+          <figure class="visual-card">
+            <svg class="visual-art" viewBox="0 0 640 420" role="img" aria-labelledby="visual-flags-title" xmlns="http://www.w3.org/2000/svg">
+              <title id="visual-flags-title" data-i18n="visuals.flags.alt">高原山景与经幡</title>
+              <defs>
+                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d9e3df"/><stop offset="1" stop-color="#f0e5cf"/></linearGradient>
+              </defs>
+              <rect width="640" height="420" fill="url(#sky)"/>
+              <circle cx="500" cy="100" r="39" fill="#d6b77c" opacity=".8"/>
+              <path d="M0 292l105-116 72 77 105-149 115 147 78-83 165 135v117H0z" fill="#81908a"/>
+              <path d="M282 104l-32 45 29-8 22 17 6-26 20-10-28-3z" fill="#f3eee1"/>
+              <path d="M0 333l132-80 95 59 123-75 102 73 83-45 105 53v102H0z" fill="#64756f"/>
+              <path d="M0 365c108-32 170 25 278-2s205-18 362 5v52H0z" fill="#b9aa89"/>
+              <path d="M43 75Q300 12 591 83" fill="none" stroke="#79584b" stroke-width="3"/>
+              <g stroke="#79584b" stroke-width="1">
+                <path fill="#557b78" d="M100 61l34-7-2 43z"/><path fill="#d5b66e" d="M150 49l34-5-3 43z"/>
+                <path fill="#a75e49" d="M201 39l34-4-4 43z"/><path fill="#e8dfc9" d="M253 31l34-2-5 43z"/>
+                <path fill="#557b78" d="M305 27l34 1-7 42z"/><path fill="#d5b66e" d="M357 28l34 3-9 42z"/>
+                <path fill="#a75e49" d="M408 35l33 5-11 41z"/><path fill="#e8dfc9" d="M458 45l33 7-13 40z"/>
+                <path fill="#557b78" d="M508 58l32 9-15 38z"/>
+              </g>
+              <path d="M28 384h584" stroke="#eee4d0" stroke-width="2" opacity=".8"/>
+            </svg>
+            <figcaption class="visual-caption">
+              <h3 data-i18n="visuals.flags.title">经幡与高原</h3>
+              <p data-i18n="visuals.flags.text">以高原山色和迎风经幡构成的原创插画。</p>
+            </figcaption>
+          </figure>
+          <figure class="visual-card">
+            <svg class="visual-art" viewBox="0 0 640 420" role="img" aria-labelledby="visual-architecture-title" xmlns="http://www.w3.org/2000/svg">
+              <title id="visual-architecture-title" data-i18n="visuals.architecture.alt">高原建筑与群山意象</title>
+              <rect width="640" height="420" fill="#e9e1d3"/>
+              <path d="M0 268l94-105 60 66 92-132 93 118 92-92 82 100 74-56 53 73v152H0z" fill="#9a9d8c"/>
+              <path d="M246 97l-29 44 31-9 22 14 2-23 23-14-31-1zM391 135l-26 32 27-6 18 13 4-20 20-12-27-3z" fill="#f7f1e5"/>
+              <path d="M0 307c126-36 199 11 319-10 115-20 209 25 321-6v129H0z" fill="#b9a783"/>
+              <path d="M177 250h286v139H177z" fill="#9b5e49"/>
+              <path d="M157 253l163-100 163 100z" fill="#765242"/>
+              <path d="M143 245l177-111 177 111-14 17-163-101-163 101z" fill="#d1ad68"/>
+              <path d="M211 270h218v119H211z" fill="#ead9b6"/>
+              <path d="M235 286h48v103h-48zM300 286h48v103h-48zM365 286h42v103h-42z" fill="#65766e"/>
+              <path d="M226 304h67M291 304h66M357 304h58" stroke="#a75e49" stroke-width="8"/>
+              <path d="M319 153v-31M303 137h32" stroke="#d1ad68" stroke-width="5"/>
+              <path d="M0 392h640" stroke="#eee4d0" stroke-width="3"/>
+            </svg>
+            <figcaption class="visual-caption">
+              <h3 data-i18n="visuals.architecture.title">建筑与山色</h3>
+              <p data-i18n="visuals.architecture.text">以高原建筑轮廓和层叠山峦为主题的原创插画。</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="article"><div class="wrap" style="max-width:720px">
+<div class="art-zh" lang="zh-CN"><a href="#works">← 返回作品</a>
+<h2>西藏水资源：世界的第三极，万水之源</h2>
+<p>西藏，作为世界的第三极，拥有着丰富的水资源，被誉为“万水之源”。长江、雅鲁藏布江、怒江、澜沧江、狮泉河、象泉河、拉萨河、尼洋河、年楚河等诸多江河溪流，源源不断地从雪山、冰川、湿地中涌出，贯穿高原、奔向四方，如同世界的血脉，滋润着广袤的土地。</p>
+<p>然而，近年来，中国政府在西藏兴建水库的行为引发了广泛关注。这些水库不仅对当地生态环境产生极大的影响，也导致了其他地区的供水问题。西藏的水资源是全人类共同的财富，任何对其的过度开发都可能带来灾难性后果。</p>
+<p>西藏的水资源承载着生命的重量，任何行为都应当以生态保护为前提。我们需要意识到，西藏的每一条河流、每一片湿地都是脆弱的生态系统，需要被呵护和保护。只有通过科学合理的水资源管理，才能实现人类与自然的和谐共生。</p>
+<p>保护西藏的水资源，不仅是中国政府的责任，也是全球社会的共同使命。唯有共同努力，才能让西藏这片净土的水资源得以永续利用，为子孙后代留下一个美好的家园。</p>
+<p>西藏作为中国的一个省份，也是世界上仅次于南极和北极的第三极，是全球气候变化的敏感区域。西藏不仅拥有壮丽的自然风光和文化遗产，更是万水之源，供给着亚洲和世界各地的水资源。然而，近年来，西藏的水资源却受到了严重的威胁。</p>
+<p>中国政府在西藏建设水库的做法，引发了国内外的争议。一些人认为，这是为了解决中国内地的用水问题，但事实上，这些水库并不是为了解决中国内地的饮水问题，而是为了向其他地区输水。这种做法在一定程度上满足了国内发展的需要，但也给西藏的生态环境和当地居民带来了严重的影响。</p>
+<p>首先，西藏的水库建设对当地的生态环境造成了巨大的破坏。水库的建设需要大量的土地和水资源，这导致了草原退化、湖泊干涸等生态问题的出现。同时，建设水库也需要大量的水泥和钢材等建材，这些原材料的生产和运输都会产生大量的二氧化碳等温室气体，加剧了气候变化的速度。</p>
+<p>其次，西藏的水资源也受到了严重的影响。建设水库会导致原本流淌的河流被截断，使得下游地区的水量减少。一些国家如印度、孟加拉国等都曾经遭受过中国水库建设所带来的断水问题，这不仅影响当地的农业生产和生活，也引发了跨国的水资源争夺。</p>
+<p>最后，西藏的居民也受到了水库建设的影响。水库建设需要大量的劳动力，这导致当地居民被迫离开家园，失去了原本的生活方式。同时，水库的蓄水也会淹没大片的草原和牧场，使得当地居民的生计受到严重影响。</p>
+<p>总的来说，西藏的水库建设不仅是一个环境问题，更是一个涉及到当地居民生存和国际关系的复杂问题。作为西藏的主权国家，中国政府有责任保护好西藏的生态环境和水资源，同时也需要考虑到当地居民的生计和其他国家的合理需求。只有通过科学合理的规划和管理，才能实现西藏的可持续发展，让西藏成为一个真正的“天堂”。</p>
+<p>西藏，作为世界第三极和万水之源，一直以来都承载着世界各国的环境和生态安全。然而，近年来，西藏的水资源却面临着巨大的挑战。这并非是一个水库和一个寺庙的问题，而是由中国政府在西藏建设水库所造成的环境问题所引发的。</p>
+<p>西藏位于世界大陆的最高点，拥有丰富的水资源。然而，中国政府却在西藏大规模建设水库，旨在解决国内水资源紧缺的问题。然而，这种做法却给西藏的生态环境带来了巨大的破坏。水库的建设导致大量的植被被破坏，土地被淹没，生态系统被破坏，生物多样性受到威胁。这些后果不仅影响着西藏的生态平衡，也对整个地区的环境安全造成了严重的影响。</p>
+<p>更为严重的是，西藏水库的建设不仅仅影响着西藏本身，也对其他国家造成了不可忽视的影响。西藏的水资源是亚洲地区重要的水源，由于中国政府的建设，一些国家已经出现了断水的情况。这种做法不仅违背了国际间的环境保护原则，也对周边国家的经济和生活造成了极大的困扰。</p>
+<p>中国政府应该意识到，西藏作为世界第三极和万水之源，其水资源的保护和管理是全人类共同的责任。建设水库不应该以牺牲西藏的生态环境和影响其他国家为代价。应该采取更加科学和可持续的方式来解决国内的水资源问题，同时保护西藏的生态平衡和周边国家的利益。</p>
+<p>在现今世界，环境问题已经成为各国共同关注的焦点。作为一个负责任的大国，中国政府应该更加重视西藏的生态环境和水资源问题，采取更加负责任的态度来解决。只有这样，才能保证西藏作为世界第三极和万水之源的重要地位，也能保障全人类的生态环境和生活质量。让我们共同努力，保护西藏的生态环境，保护世界的未来。</p>
+<a href="#works">← 返回作品</a></div>
+<div class="art-bo" lang="bo"><a href="#works">← ཕྱིར་ལོག</a>
+<h2>བོད་ཀྱི་ཆུ་ཐོན་ཁུངས། འཛམ་གླིང་གི་སྣེ་གསུམ་པ་དང་ཆུ་བོ་མང་པོའི་འབྱུང་ཁུངས།</h2>
+<p>འཛམ་གླིང་གི་སྣེ་གསུམ་པར་གྲགས་པའི་བོད་ལ་ཆུ་ཐོན་ཁུངས་ཕུན་སུམ་ཚོགས་པོ་ཡོད། འབྲི་ཆུ་དང་། ཡར་ལུང་གཙང་པོ། རྒྱལ་མོ་རྔུལ་ཆུ། རྫ་ཆུ། སེང་གེ་གཙང་པོ། གླང་ཆེན་གཙང་པོ། སྐྱིད་ཆུ། ཉང་ཆུ། མྱང་ཆུ་སོགས་ཆུ་བོ་མང་པོ་གངས་རི་དང་འཁྱགས་རོམ། འདམ་རྫབ་ས་ཁུལ་ནས་བབས་ཏེ་ས་གཞི་རྒྱ་ཆེན་པོ་གསོ་སྐྱོང་བྱེད་ཀྱི་ཡོད། བོད་ནི་འཛམ་གླིང་གནམ་གཤིས་འགྱུར་ལྡོག་གི་ཚོར་བ་སྐྱེན་པའི་ས་ཁུལ་ཞིག་ཀྱང་རེད།</p>
+<p>འོན་ཀྱང་ཉེ་བའི་ལོ་ཤས་རིང་རྒྱ་ནག་སྲིད་གཞུང་གིས་བོད་དུ་ཆུ་མཛོད་བསྐྲུན་པར་རྒྱལ་ཁབ་ཕྱི་ནང་གཉིས་ཀའི་དོ་སྣང་དང་རྩོད་གླེང་བྱུང་ཡོད། མི་ཁ་ཤས་ཀྱིས་དེ་ནི་རྒྱ་ནག་ནང་ས་ཁུལ་གྱི་ཆུ་དཀའ་སེལ་ཆེད་ཡིན་ཟེར། དོན་དངོས་སུ་ཆུ་མཛོད་དེ་དག་ནི་འཐུང་ཆུའི་གནད་དོན་སེལ་ཆེད་མིན་པར་ས་ཁུལ་གཞན་དུ་ཆུ་འདྲེན་ཆེད་ཡིན།</p>
+<p>དང་པོ། ཆུ་མཛོད་བསྐྲུན་པས་སྐྱེ་ཁམས་ཁོར་ཡུག་ལ་གནོད་སྐྱོན་ཆེན་པོ་བཟོས་ཡོད། རྩི་ཤིང་གཏོར་བརླག་དང་། ས་ཞིང་ཆུར་ནུབ་པ། རྩྭ་ཐང་ཉམས་པ། མཚོ་བསྐམ་པ། སྐྱེ་དངོས་སྣ་མང་རང་བཞིན་ལ་ཉེན་ཁ་བཟོ་བ་སོགས་བྱུང་ཡོད། ཨར་འདམ་དང་ངར་ལྕགས་སོགས་བཟོ་སྐྲུན་རྒྱུ་ཆ་ཐོན་སྐྱེད་དང་སྐྱེལ་འདྲེན་བྱེད་སྐབས་དྲོད་ཁང་རླངས་གཟུགས་མང་པོ་འཕྲོ་བས་གནམ་གཤིས་འགྱུར་ལྡོག་ཇེ་མགྱོགས་སུ་གཏོང་གི་ཡོད།</p>
+<p>གཉིས་པ། ཆུ་བོའི་རྒྱུན་བཅད་པས་ཆུ་སྨད་ཀྱི་ཆུ་ཚད་ཇེ་ཉུང་དུ་འགྲོ། རྒྱ་གར་དང་བྷངྒ་ལ་དེ་ཤ་སོགས་རྒྱལ་ཁབ་ཁག་ལ་ཆུ་རྒྱུན་ཆད་པའི་དཀའ་ངལ་བྱུང་སྟེ། སོ་ནམ་དང་འཚོ་བར་ཤུགས་རྐྱེན་ཐེབས་པ་མ་ཟད། རྒྱལ་ཁབ་བར་གྱི་ཆུ་རྩོད་ཀྱང་སློང་གི་ཡོད།</p>
+<p>གསུམ་པ། ས་གནས་མི་དམངས་ཁ་ཤས་རང་གི་ཕ་ཡུལ་ནས་གནས་སྤོར་དགོས་བྱུང་སྟེ་སྔར་གྱི་འཚོ་བ་ཤོར་ཡོད། རྩྭ་ཐང་དང་འབྲོག་ས་མང་པོ་ཆུར་ནུབ་པས་ཁོང་ཚོའི་འཚོ་ཐབས་ལ་གནོད་པ་ཆེན་པོ་བྱུང་ཡོད།</p>
+<p>མདོར་ན། བོད་ཀྱི་ཆུ་མཛོད་གནད་དོན་ནི་ཁོར་ཡུག་གི་གནད་དོན་ཙམ་མིན་པར་ས་གནས་མི་དམངས་ཀྱི་འཚོ་བ་དང་རྒྱལ་སྤྱིའི་འབྲེལ་བ་ལའང་ཐུག་ཡོད། རྒྱ་ནག་སྲིད་གཞུང་ལ་བོད་ཀྱི་ཁོར་ཡུག་དང་ཆུ་ཐོན་ཁུངས་སྲུང་སྐྱོབ་བྱེད་པའི་འགན་འཁྲི་ཡོད་པ་དང་། ས་གནས་མི་དམངས་ཀྱི་འཚོ་བ་དང་རྒྱལ་ཁབ་གཞན་གྱི་འོས་འཚམས་ཀྱི་དགོས་མཁོར་ཡང་བསམ་གཞིགས་བྱེད་དགོས། བོད་ཀྱི་ཆུ་སྲུང་སྐྱོབ་བྱེད་པ་ནི་འཛམ་གླིང་སྤྱི་ཚོགས་ཡོངས་ཀྱི་ཐུན་མོང་ལས་འགན་ཡང་ཡིན། ང་ཚོས་མཉམ་དུ་འབད་དེ་བོད་ཀྱི་སྐྱེ་ཁམས་ཁོར་ཡུག་དང་འཛམ་གླིང་གི་མ་འོངས་པ་སྲུང་སྐྱོབ་བྱེད་དགོས།</p>
+<a href="#works">← ཕྱིར་ལོག</a></div></div></section>
+
+    <section class="section" id="works">
+      <div class="wrap">
+        <div class="section-heading"><h2 data-i18n="works.title">作品展示</h2><span data-i18n="works.label">SELECTED WORKS</span></div>
+        <p class="about-text" data-i18n="works.intro">这里用于展示文章、研究资料、译作及其他作品。收到具体作品后，可补充标题、简介和可公开访问的文件或链接。</p>
+        <div class="work-grid">
+          <article class="work-card">
+            <span class="work-status" data-i18n="article.label">文章</span>
+            <h3><a href="#article" data-i18n="article.title">西藏水资源：世界的第三极，万水之源</a></h3>
+            <p data-i18n="article.summary">关于西藏的水资源、水库建设的影响与生态保护。（中文）</p>
+          </article>
+          <article class="work-card">
+            <span class="work-status" data-i18n="works.status">作品待添加</span>
+            <h3 data-i18n="works.research.title">研究资料</h3>
+            <p data-i18n="works.research.text">可展示研究主题、资料说明，以及可公开的文档或下载链接。</p>
+          </article>
+          <article class="work-card">
+            <span class="work-status" data-i18n="works.status">作品待添加</span>
+            <h3 data-i18n="works.other.title">译作与其他作品</h3>
+            <p data-i18n="works.other.text">可展示翻译作品、文化项目或其他成果，并附上相关说明。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <blockquote class="quote">
+        <span data-i18n="quote.text">真正有价值的知识，不仅在于我们掌握了多少，更在于能够为他人和社会做些什么。</span>
+        <span class="quote-note" data-i18n="quote.note">关于学习、分享与责任</span>
+      </blockquote>
+    </div>
+
+    <section class="section" id="service">
+      <div class="wrap">
+        <div class="section-heading"><h2 data-i18n="service.title">合作与服务</h2><span data-i18n="service.label">WAYS TO CONTRIBUTE</span></div>
+        <div class="service">
+          <p data-i18n="service.intro">我愿以志愿者身份参与有意义的文化与公益项目，贡献时间、语言能力和相关知识经验。期待在尊重、协作的基础上，为知识传播与文化理解尽一份心力。</p>
+          <ul class="service-list">
+            <li data-i18n="service.item1">中文—藏文翻译与校对</li>
+            <li data-i18n="service.item2">历史资料搜集与文献整理</li>
+            <li data-i18n="service.item3">文化教育与青年交流活动</li>
+            <li data-i18n="service.item4">文化保护及国际交流项目</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="wrap">
+        <div class="contact">
+          <div>
+            <h2 data-i18n="contact.title">交流与联系</h2>
+            <p data-i18n="contact.text">欢迎就翻译、文献整理、文化教育或志愿服务项目交流。</p>
+          </div>
+          <span class="button secondary" aria-label="联系方式待补充" data-i18n="contact.pending" data-i18n-aria="contact.pending">联系方式待补充</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© <span id="year">2026</span> <span data-i18n="footer.name">扎西 · 个人主页</span></span>
+    <span data-i18n="footer.tagline">学习 · 整理 · 分享</span>
+  </footer>
+  <script>
+    const translations = {
+      "zh-CN": {
+        "article.label": "文章",
+        "article.title": "西藏水资源：世界的第三极，万水之源",
+        "article.summary": "关于西藏的水资源、水库建设的影响与生态保护。（中文）",
+        title: "扎西 · 文化与文献",
+        description: "扎西的个人主页，关注藏族历史、传统文化、古典文献与中藏文交流。",
+        "brand": "扎西",
+        "brand.aria": "扎西个人主页首页",
+        "nav.aria": "主导航",
+        "nav.about": "关于我",
+        "nav.focus": "关注方向",
+        "nav.visuals": "藏式视觉",
+        "nav.service": "合作与服务",
+        "nav.works": "作品",
+        "nav.contact": "联系",
+        "language.label": "选择语言",
+        "hero.eyebrow": "PERSONAL PORTFOLIO · 个人主页",
+        "hero.title": "在语言与记忆之间，持续学习与传承。",
+        "hero.lead": "你好，我是扎西。关注藏族历史、传统文化与古典文献，也关心文化如何被理解、整理与分享。",
+        "hero.about": "认识我",
+        "hero.focus": "浏览关注方向",
+        "art.aria": "以传统纸本文理与印章为灵感的装饰图形",
+        "footer.tagline": "学习 · 整理 · 分享",
+        "about.title": "关于我",
+        "about.label": "ABOUT",
+        "about.aside": "文化的延续，始于认真聆听，也始于彼此理解。",
+        "about.p1": "我出生于西藏，在中国成长，毕业于上海交通大学，并于2024年赴海外留学。中文与藏文是我学习、交流和参与文化工作的语言基础。",
+        "about.p2": "我长期关注藏族历史、传统文化、古典文献及佛学研究，曾参与相关文化讨论、资料搜集与整理，并与佛学人士及翻译人员交流。",
+        "about.p3": "我尤其关心藏族青年一代的文化传承与教育发展，希望把所学用于文献整理、翻译、研究协助和跨文化交流。",
+        "focus.title": "关注方向",
+        "focus.label": "AREAS OF INTEREST",
+        "focus.history.label": "HISTORY",
+        "focus.history.title": "历史与文献",
+        "focus.history.text": "关注西藏历史、吐蕃历史及相关古典文献，参与资料搜集、整理与研究辅助。",
+        "focus.language.label": "LANGUAGE",
+        "focus.language.title": "语言与交流",
+        "focus.language.text": "以中文和藏文为基础，支持翻译、校对以及不同文化背景之间的沟通。",
+        "focus.culture.label": "CULTURE",
+        "focus.culture.title": "文化与教育",
+        "focus.culture.text": "关心藏族传统文化、青年文化教育与文化传承，让知识有机会被更多人理解。",
+        "visuals.title": "藏式视觉元素",
+        "visuals.label": "VISUAL DETAILS",
+        "visuals.intro": "为主页加入传统纹样、经幡与高原意象。以下为原创装饰插画，并非实地摄影。",
+        "visuals.pattern.title": "织物纹样",
+        "visuals.pattern.text": "以传统织物配色与几何纹饰为灵感绘制。",
+        "visuals.pattern.alt": "藏式织物灵感几何纹样",
+        "visuals.flags.title": "经幡与高原",
+        "visuals.flags.text": "以高原山色和迎风经幡构成的原创插画。",
+        "visuals.flags.alt": "高原山景与经幡",
+        "visuals.architecture.title": "建筑与山色",
+        "visuals.architecture.text": "以高原建筑轮廓和层叠山峦为主题的原创插画。",
+        "visuals.architecture.alt": "高原建筑与群山意象",
+        "works.title": "作品展示",
+        "works.label": "SELECTED WORKS",
+        "works.intro": "这里用于展示文章、研究资料、译作及其他作品。收到具体作品后，可补充标题、简介和可公开访问的文件或链接。",
+        "works.status": "作品待添加",
+        "works.articles.title": "文章与随笔",
+        "works.articles.text": "可展示文章标题、简短摘要，以及全文或原文链接。",
+        "works.research.title": "研究资料",
+        "works.research.text": "可展示研究主题、资料说明，以及可公开的文档或下载链接。",
+        "works.other.title": "译作与其他作品",
+        "works.other.text": "可展示翻译作品、文化项目或其他成果，并附上相关说明。",
+        "quote.text": "真正有价值的知识，不仅在于我们掌握了多少，更在于能够为他人和社会做些什么。",
+        "quote.note": "关于学习、分享与责任",
+        "service.title": "合作与服务",
+        "service.label": "WAYS TO CONTRIBUTE",
+        "service.intro": "我愿以志愿者身份参与有意义的文化与公益项目，贡献时间、语言能力和相关知识经验。期待在尊重、协作的基础上，为知识传播与文化理解尽一份心力。",
+        "service.item1": "中文—藏文翻译与校对",
+        "service.item2": "历史资料搜集与文献整理",
+        "service.item3": "文化教育与青年交流活动",
+        "service.item4": "文化保护及国际交流项目",
+        "contact.title": "交流与联系",
+        "contact.text": "欢迎就翻译、文献整理、文化教育或志愿服务项目交流。",
+        "contact.pending": "联系方式待补充",
+        "footer.name": "扎西 · 个人主页"
+      },
+      en: {
+        "article.label": "Article",
+        "article.title": "Tibet’s water: the Third Pole, source of rivers",
+        "article.summary": "On Tibet’s water resources, the effects of dam building, and ecological protection. (In Chinese)",
+        title: "Tashi · Culture & Texts",
+        description: "Tashi's personal website: Tibetan history, cultural heritage, classical texts, and Chinese-Tibetan exchange.",
+        "brand": "Tashi",
+        "brand.aria": "Tashi's personal website home",
+        "nav.aria": "Main navigation",
+        "nav.about": "About",
+        "nav.focus": "Interests",
+        "nav.visuals": "Tibetan motifs",
+        "nav.service": "Ways to contribute",
+        "nav.works": "Works",
+        "nav.contact": "Contact",
+        "language.label": "Choose language",
+        "hero.eyebrow": "PERSONAL PORTFOLIO",
+        "hero.title": "Between language and memory, learning and carrying traditions forward.",
+        "hero.lead": "Hello, I’m Tashi. I’m interested in Tibetan history, cultural heritage, and classical texts—and in how culture can be understood, documented, and shared.",
+        "hero.about": "About me",
+        "hero.focus": "Explore my interests",
+        "art.aria": "Decorative artwork inspired by traditional paper textures and seals",
+        "footer.tagline": "Learn · Document · Share",
+        "about.title": "About me",
+        "about.label": "ABOUT",
+        "about.aside": "Cultural continuity begins with listening carefully and understanding one another.",
+        "about.p1": "Born in Tibet and raised in China, I graduated from Shanghai Jiao Tong University and went abroad to study in 2024. Chinese and Tibetan are the languages I draw on for learning, communication, and cultural work.",
+        "about.p2": "I have a longstanding interest in Tibetan history, cultural heritage, classical texts, and Buddhist studies. I have taken part in cultural discussions and in gathering and organizing materials, and have exchanged ideas with Buddhist practitioners and translators.",
+        "about.p3": "I care especially about cultural continuity and educational development for younger generations of Tibetans. I hope to apply what I learn to document organization, translation, research support, and intercultural exchange.",
+        "focus.title": "Areas of interest",
+        "focus.label": "AREAS OF INTEREST",
+        "focus.history.label": "HISTORY",
+        "focus.history.title": "History & texts",
+        "focus.history.text": "Tibetan and Tubo history, classical texts, and support with collecting, organizing, and researching historical materials.",
+        "focus.language.title": "Language & exchange",
+        "focus.language.label": "LANGUAGE",
+        "focus.language.text": "Chinese-Tibetan translation and proofreading, and communication across cultural contexts.",
+        "focus.culture.title": "Culture & education",
+        "focus.culture.label": "CULTURE",
+        "focus.culture.text": "Tibetan cultural heritage, youth education, and creating opportunities for more people to understand this knowledge.",
+        "visuals.title": "Tibetan-inspired visuals",
+        "visuals.label": "VISUAL DETAILS",
+        "visuals.intro": "Traditional patterns, prayer flags, and highland imagery add a Tibetan-inspired touch. These are original decorative illustrations, not documentary photographs.",
+        "visuals.pattern.title": "Textile-inspired pattern",
+        "visuals.pattern.text": "An original geometric illustration inspired by traditional textile colors and motifs.",
+        "visuals.pattern.alt": "Geometric pattern inspired by Tibetan textiles",
+        "visuals.flags.title": "Prayer flags & highlands",
+        "visuals.flags.text": "An original illustration of highland scenery and prayer flags in the breeze.",
+        "visuals.flags.alt": "Highland scenery with prayer flags",
+        "visuals.architecture.title": "Architecture & mountains",
+        "visuals.architecture.text": "An original illustration featuring highland architecture and layered mountain ranges.",
+        "visuals.architecture.alt": "Highland architecture and layered mountains",
+        "works.title": "Selected works",
+        "works.label": "PORTFOLIO",
+        "works.intro": "This section is for articles, research materials, translations, and other work. Once you share specific items, titles, summaries, and publicly accessible files or links can be added.",
+        "works.status": "Work to be added",
+        "works.articles.title": "Articles & essays",
+        "works.articles.text": "Display an article title, a short summary, and a link to the full text or original publication.",
+        "works.research.title": "Research materials",
+        "works.research.text": "Display the research topic, a note about the materials, and a public document or download link.",
+        "works.other.title": "Translations & other work",
+        "works.other.text": "Display translations, cultural projects, or other work with a brief description.",
+        "quote.text": "The value of knowledge lies not only in what we learn, but also in what we can do for others and for society.",
+        "quote.note": "On learning, sharing, and responsibility",
+        "service.title": "Ways to contribute",
+        "service.label": "WAYS TO CONTRIBUTE",
+        "service.intro": "I am glad to volunteer for meaningful cultural and community projects, contributing my time, language skills, and relevant knowledge. I hope to support the sharing of knowledge and mutual understanding through respectful collaboration.",
+        "service.item1": "Chinese-Tibetan translation and proofreading",
+        "service.item2": "Historical research and document organization",
+        "service.item3": "Cultural education and youth exchange",
+        "service.item4": "Cultural preservation and international exchange",
+        "contact.title": "Get in touch",
+        "contact.text": "I welcome conversations about translation, document organization, cultural education, and volunteer projects.",
+        "contact.pending": "Contact details to be added",
+        "footer.name": "Tashi · Personal website"
+      },
+      bo: {
+        "article.label": "རྩོམ་ཡིག",
+        "article.title": "བོད་ཀྱི་ཆུ་ཐོན་ཁུངས། འཛམ་གླིང་གི་སྣེ་གསུམ་པ།",
+        "article.summary": "བོད་ཀྱི་ཆུ་ཐོན་ཁུངས་དང་ཆུ་མཛོད་བསྐྲུན་པའི་ཤུགས་རྐྱེན། སྐྱེ་ཁམས་སྲུང་སྐྱོབ་སྐོར།",
+        title: "བཀྲ་ཤིས། · རིག་གནས་དང་ཡིག་ཆ།",
+        description: "བཀྲ་ཤིས་ཀྱི་དྲ་ངོས། བོད་ཀྱི་ལོ་རྒྱུས། སྲོལ་རྒྱུན་རིག་གནས། གནའ་རབས་ཡིག་ཆ་དང་སྐད་ཡིག་བརྗེ་རེས་ལ་དོ་སྣང་བྱེད།",
+        "brand": "བཀྲ་ཤིས།",
+        "brand.aria": "བཀྲ་ཤིས་ཀྱི་དྲ་ངོས་གཙོ་ངོས།",
+        "nav.aria": "གཙོ་ངོས་འགྲོ་ལམ།",
+        "nav.about": "ངའི་སྐོར།",
+        "nav.focus": "དོ་སྣང་གི་ཁྱབ་ཁོངས།",
+        "nav.visuals": "བོད་རིགས་རྒྱན་རིས།",
+        "nav.service": "མཉམ་ལས་དང་ཞབས་ཞུ།",
+        "nav.works": "བརྩམས་ཆོས།",
+        "nav.contact": "འབྲེལ་གཏུག",
+        "language.label": "སྐད་ཡིག་འདེམས།",
+        "hero.eyebrow": "སྒེར་གྱི་དྲ་ངོས།",
+        "hero.title": "སྐད་ཡིག་དང་དྲན་ཤེས་ཀྱི་བར་ནས། སློབ་སྦྱོང་དང་ཤུལ་འཛིན་མུ་མཐུད་བྱེད།",
+        "hero.lead": "ང་བཀྲ་ཤིས་ཡིན། བོད་ཀྱི་ལོ་རྒྱུས། སྲོལ་རྒྱུན་རིག་གནས་དང་གནའ་རབས་ཡིག་ཆ་ལ་དོ་སྣང་བྱེད། རིག་གནས་ཇི་ལྟར་ཤེས་རྟོགས་དང་། ཡིག་ཚགས་སུ་འགོད་པ། མཉམ་སྤྱོད་བྱེད་པ་བཅས་ལའང་སེམས་ཁུར་བྱེད།",
+        "hero.about": "ངའི་སྐོར་ཤེས།",
+        "hero.focus": "དོ་སྣང་གི་ཁྱབ་ཁོངས་ལ་གཟིགས།",
+        "art.aria": "སྲོལ་རྒྱུན་ཤོག་བུའི་རི་མོ་དང་ཐམ་གའི་རྣམ་པ་ལས་བླངས་པའི་རྒྱན་རིས།",
+        "footer.tagline": "སློབ་སྦྱོང་། ཡིག་ཚགས། མཉམ་སྤྱོད།",
+        "about.title": "ངའི་སྐོར།",
+        "about.label": "ངའི་སྐོར།",
+        "about.aside": "རིག་གནས་ཤུལ་འཛིན་ནི། གཟབ་ནན་གྱིས་ཉན་པ་དང་ཕན་ཚུན་ཤེས་རྟོགས་ནས་འགོ་ཚུགས།",
+        "about.p1": "ང་བོད་དུ་སྐྱེས་ཤིང་ཀྲུང་གོར་འཚར་ལོངས་བྱུང་། ཧྲང་ཧའེ་ཅའོ་ཐུང་སློབ་ཆེན་ནས་མཐར་ཕྱིན་ཏེ། 2024 ལོར་ཕྱི་རྒྱལ་དུ་སློབ་སྦྱོང་ལ་ཕྱིན། རྒྱ་སྐད་དང་བོད་སྐད་ནི་ངས་སློབ་སྦྱོང་། འབྲེལ་འཇོག་དང་རིག་གནས་ལས་ཀར་སྤྱོད་པའི་སྐད་ཡིག་ཡིན།",
+        "about.p2": "ངས་བོད་ཀྱི་ལོ་རྒྱུས། སྲོལ་རྒྱུན་རིག་གནས། གནའ་རབས་ཡིག་ཆ་དང་ནང་ཆོས་ལ་ཡུན་རིང་དོ་སྣང་བྱེད། འབྲེལ་ཡོད་རིག་གནས་གྲོས་མོལ། ཡིག་ཆ་བསྡུ་རུབ་དང་སྒྲིག་སྟངས་ཀྱི་ལས་ཀར་ཞུགས་མྱོང་ལ། ནང་ཆོས་མཁས་པ་དང་སྐད་སྒྱུར་པ་དག་དང་བསམ་ཚུལ་བརྗེ་རེས་བྱས་མྱོང་།",
+        "about.p3": "ལྷག་པར་དུ་བོད་ཀྱི་གཞོན་ནུ་རབས་ཀྱི་རིག་གནས་ཤུལ་འཛིན་དང་ཤེས་ཡོན་འཕེལ་རྒྱས་ལ་སེམས་ཁུར་བྱེད། བསླབས་པ་དེ་ཡིག་ཆ་སྒྲིག་སྟངས། སྐད་སྒྱུར། ཞིབ་འཇུག་རོགས་རམ་དང་རིག་གནས་བརྒལ་བའི་འབྲེལ་འཇོག་ལ་སྤྱོད་འདོད་ཡོད།",
+        "focus.title": "དོ་སྣང་གི་ཁྱབ་ཁོངས།",
+        "focus.label": "དོ་སྣང་གི་ཁྱབ་ཁོངས།",
+        "focus.history.label": "ལོ་རྒྱུས།",
+        "focus.history.title": "ལོ་རྒྱུས་དང་ཡིག་ཆ།",
+        "focus.history.text": "བོད་ཀྱི་ལོ་རྒྱུས། ཐོ་བོད་ཀྱི་ལོ་རྒྱུས་དང་གནའ་རབས་ཡིག་ཆར་དོ་སྣང་བྱེད། ལོ་རྒྱུས་ཡིག་ཆ་འཚོལ་བསྡུ། སྒྲིག་སྟངས་དང་ཞིབ་འཇུག་ལ་རོགས་རམ་བྱེད།",
+        "focus.language.title": "སྐད་ཡིག་དང་བརྗེ་རེས།",
+        "focus.language.label": "སྐད་ཡིག",
+        "focus.language.text": "རྒྱ་སྐད་དང་བོད་སྐད་ལ་གཞི་བཅོལ་ནས་སྐད་སྒྱུར། ཞུ་དག་དང་རིག་གནས་མི་འདྲ་བའི་བར་འབྲེལ་འཇོག་ལ་རོགས་རམ་བྱེད།",
+        "focus.culture.title": "རིག་གནས་དང་ཤེས་ཡོན།",
+        "focus.culture.label": "རིག་གནས།",
+        "focus.culture.text": "བོད་ཀྱི་སྲོལ་རྒྱུན་རིག་གནས། གཞོན་ནུའི་ཤེས་ཡོན་དང་རིག་གནས་ཤུལ་འཛིན་ལ་དོ་སྣང་བྱེད། ཤེས་བྱ་འདི་མི་མང་པོས་ཤེས་རྟོགས་ཐུབ་པར་རེ་བ་བྱེད།",
+        "visuals.title": "བོད་རིགས་རྒྱན་རིས།",
+        "visuals.label": "མཐོང་རིས་ཀྱི་ཆ་ཤས།",
+        "visuals.intro": "དྲ་ངོས་འདིར་སྲོལ་རྒྱུན་རྒྱན་རིས། དར་ལྕོག་དང་མཐོ་སྒང་གི་རྣམ་པ་བསྣན་ཡོད། འདི་དག་ཚང་མ་རང་བཟོས་ཀྱི་རྒྱན་རིས་ཡིན་པ་ལས་དངོས་ཡུལ་ནས་བླངས་པའི་པར་མིན།",
+        "visuals.pattern.title": "འཐག་དྲུབ་རྒྱན་རིས།",
+        "visuals.pattern.text": "སྲོལ་རྒྱུན་འཐག་དྲུབ་ཀྱི་ཚོས་མདོག་དང་རྒྱན་རིས་ལས་བླངས་པའི་རང་བཟོས་རི་མོ།",
+        "visuals.pattern.alt": "བོད་ཀྱི་འཐག་དྲུབ་ལས་བླངས་པའི་རྒྱན་རིས།",
+        "visuals.flags.title": "དར་ལྕོག་དང་མཐོ་སྒང་།",
+        "visuals.flags.text": "མཐོ་སྒང་གི་རི་མདོག་དང་རླུང་གིས་གཡོ་བའི་དར་ལྕོག་གི་རང་བཟོས་རི་མོ།",
+        "visuals.flags.alt": "མཐོ་སྒང་གི་རི་མདོག་དང་དར་ལྕོག",
+        "visuals.architecture.title": "བཟོ་བཀོད་དང་རི་མདོག",
+        "visuals.architecture.text": "མཐོ་སྒང་གི་བཟོ་བཀོད་དང་རི་རིམ་བརྩེགས་པ་གཙོ་བོར་བྱས་པའི་རང་བཟོས་རི་མོ།",
+        "visuals.architecture.alt": "མཐོ་སྒང་གི་བཟོ་བཀོད་དང་རི་རིམ་བརྩེགས་པ།",
+        "works.title": "བརྩམས་ཆོས་འགྲེམས་སྟོན།",
+        "works.label": "བརྩམས་ཆོས།",
+        "works.intro": "འདིར་རྩོམ་ཡིག ཞིབ་འཇུག་ཡིག་ཆ། སྐད་སྒྱུར་ལས་དང་བརྩམས་ཆོས་གཞན་བཅས་འགྲེམས་སྟོན་བྱེད། བརྩམས་ཆོས་ངོ་མ་སྤྲོད་རྗེས། མིང་བྱང་། ངོ་སྤྲོད་དང་མི་མང་ལ་ཕྱོགས་སྟོན་བྱས་ཆོག་པའི་ཡིག་ཆའམ་དྲ་ཐག་བསྣན་ཆོག",
+        "works.status": "བརྩམས་ཆོས་ཁ་སྣོན་དགོས།",
+        "works.articles.title": "རྩོམ་ཡིག་དང་བསམ་ཚུལ།",
+        "works.articles.text": "རྩོམ་ཡིག་གི་མིང་བྱང་། ངོ་སྤྲོད་ཐུང་ངུ་དང་ཡིག་ཆ་ཆ་ཚང་ངམ་ཐོག་མའི་དཔེ་བསྐྲུན་ལ་འགྲོ་བའི་དྲ་ཐག་འགྲེམས་སྟོན་བྱེད་ཆོག",
+        "works.research.title": "ཞིབ་འཇུག་ཡིག་ཆ།",
+        "works.research.text": "ཞིབ་འཇུག་གི་བརྗོད་གཞི། ཡིག་ཆའི་ངོ་སྤྲོད་དང་མི་མང་ལ་ཕྱོགས་སྟོན་བྱས་ཆོག་པའི་ཡིག་ཆའམ་ཕབ་ལེན་དྲ་ཐག་འགྲེམས་སྟོན་བྱེད་ཆོག",
+        "works.other.title": "སྐད་སྒྱུར་ལས་དང་བརྩམས་ཆོས་གཞན།",
+        "works.other.text": "སྐད་སྒྱུར་བྱས་པའི་ལས། རིག་གནས་ལས་གཞིའམ་བརྩམས་ཆོས་གཞན་ངོ་སྤྲོད་དང་བཅས་འགྲེམས་སྟོན་བྱེད་ཆོག",
+        "quote.text": "ཤེས་བྱ་དངོས་གནས་རིན་ཐང་ལྡན་པ་ནི། ང་ཚོས་ག་ཚོད་ཤེས་པ་ཙམ་མིན་པར། གཞན་དང་སྤྱི་ཚོགས་ལ་ག་རེ་བྱེད་ཐུབ་མིན་ལ་རག་ལས།",
+        "quote.note": "སློབ་སྦྱོང་། མཉམ་སྤྱོད་དང་འགན་འཁྲིའི་སྐོར།",
+        "service.title": "མཉམ་ལས་དང་ཞབས་ཞུ།",
+        "service.label": "ཞབས་ཞུའི་ལམ་ཁ།",
+        "service.intro": "རིག་གནས་དང་སྤྱི་ཕན་ལས་གཞི་དོན་སྙིང་ལྡན་པར་དང་བླངས་ཀྱིས་ཞུགས་ཏེ། དུས་ཚོད། སྐད་ཡིག་ནུས་པ་དང་ཤེས་བྱ་འབུལ་འདོད་ཡོད། ཕན་ཚུན་བརྩི་བཀུར་དང་མཉམ་ལས་ཀྱི་སྒོ་ནས་ཤེས་བྱ་མཉམ་སྤྱོད་དང་ཕན་ཚུན་ཤེས་རྟོགས་ལ་རོགས་རམ་བྱེད་འདོད་ཡོད།",
+        "service.item1": "རྒྱ་བོད་སྐད་སྒྱུར་དང་ཞུ་དག",
+        "service.item2": "ལོ་རྒྱུས་ཡིག་ཆ་བསྡུ་རུབ་དང་སྒྲིག་སྟངས།",
+        "service.item3": "རིག་གནས་ཤེས་ཡོན་དང་གཞོན་ནུའི་བརྗེ་རེས།",
+        "service.item4": "རིག་གནས་སྲུང་སྐྱོབ་དང་རྒྱལ་སྤྱིའི་བརྗེ་རེས་ལས་གཞི།",
+        "contact.title": "འབྲེལ་བ་འཇོག་པ།",
+        "contact.text": "སྐད་སྒྱུར། ཡིག་ཆ་སྒྲིག་སྟངས། རིག་གནས་ཤེས་ཡོན་དང་དང་བླངས་ལས་གཞིའི་སྐོར་བརྗེ་རེས་བྱེད་པར་དགའ་བསུ་ཞུ།",
+        "contact.pending": "འབྲེལ་གཏུག་གནས་ཚུལ་ཁ་སྣོན་དགོས།",
+        "footer.name": "བཀྲ་ཤིས། · སྒེར་གྱི་དྲ་ངོས།"
+      }
+    };
+
+    const languageButtons = document.querySelectorAll("[data-language]");
+    function setLanguage(language) {
+      const copy = translations[language];
+      if (!copy) return;
+      document.documentElement.lang = language;
+      document.title = copy.title;
+      document.querySelector('meta[name="description"]').content = copy.description;
+      document.querySelectorAll("[data-i18n]").forEach((element) => {
+        const translation = copy[element.dataset.i18n];
+        if (translation !== undefined) element.textContent = translation;
+      });
+      document.querySelectorAll("[data-i18n-aria]").forEach((element) => {
+        const translation = copy[element.dataset.i18nAria];
+        if (translation !== undefined) element.setAttribute("aria-label", translation);
+      });
+      languageButtons.forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.language === language));
+      });
+    }
+    languageButtons.forEach((button) => {
+      button.addEventListener("click", () => setLanguage(button.dataset.language));
+    });
+  </script>
+</body>
+</html>
